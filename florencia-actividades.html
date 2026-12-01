@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Florencia · Elige tus actividades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0EC; --surface:#FBFBF9; --ink:#1C2826; --muted:#5B6B67; --line:#D9DED8;
+  --accent:#2C6A56; --accent-ink:#FFFFFF; --head:#1F3A33; --wine:#B23A48;
+  --free-bg:#DCEBE3; --free-fg:#1E5543; --paid-bg:#E4E8F2; --paid-fg:#33436E; --chip:#F0F2EE;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#121918; --surface:#1A2322; --ink:#E7ECEA; --muted:#9BABA6; --line:#2B3836;
+    --accent:#6DB79F; --accent-ink:#0E1715; --head:#0F1E1A; --wine:#C24B59;
+    --free-bg:#1F3B31; --free-fg:#9AD9C0; --paid-bg:#232C45; --paid-fg:#A9B8E6; --chip:#222D2B;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121918; --surface:#1A2322; --ink:#E7ECEA; --muted:#9BABA6; --line:#2B3836;
+  --accent:#6DB79F; --accent-ink:#0E1715; --head:#0F1E1A; --wine:#C24B59;
+  --free-bg:#1F3B31; --free-fg:#9AD9C0; --paid-bg:#232C45; --paid-fg:#A9B8E6; --chip:#222D2B;
+}
+html{height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+.wrap{max-width:1000px;margin:0 auto}
+header.hero{background:var(--head);color:#F2F5F2;padding:44px 20px 40px}
+.kicker{color:#BFD3CB;font-weight:500;margin-bottom:10px}
+h1{font:600 clamp(2.1rem,6.5vw,3.5rem)/1.05 Newsreader,Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em;max-width:16ch}
+.hero p{margin:0;max-width:56ch;color:#C9D6D1;font-size:1.08rem}
+.fixed{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:24px;padding:16px 20px;border-radius:14px;background:var(--wine);color:#fff;max-width:620px}
+.fixed strong{font:600 2.6rem/1 Newsreader,Georgia,serif}
+.fixed span{font-weight:500}
+main{padding:34px 16px 56px}
+section.cat{margin-bottom:38px}
+.cat h2{font:600 clamp(1.5rem,4vw,2rem)/1.1 Newsreader,Georgia,serif;margin:0 0 4px}
+.cat .lead{margin:0 0 16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0;font:600 1.2rem/1.2 Newsreader,Georgia,serif}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.tag.free{background:var(--free-bg);color:var(--free-fg)}
+.tag.paid{background:var(--paid-bg);color:var(--paid-fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.86rem;color:var(--muted)}
+.foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.price{font:600 1.7rem/1 Newsreader,Georgia,serif;color:var(--wine)}
+.price small{font:400 .82rem Figtree,system-ui,sans-serif;color:var(--muted);margin-left:4px}
+a.go{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px;white-space:nowrap}
+a.go:hover,a.go:focus-visible{opacity:.75;outline:none}
+footer{color:var(--muted);font-size:.9rem;padding:0 4px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">Florencia, del 5 al 9 de febrero de 2027</div>
+  <h1>Configura tu propia aventura toscana</h1>
+  <p>Estas son las actividades opcionales. Elige las que más te apetezcan y no tienes que hacerlas todas.</p>
+  <div class="fixed"><strong>820 €</strong><span>Precio fijo: vuelo, hotel, Uffizi, Academia y ruta de Pinocho. Las actividades de abajo se pagan aparte. La tasa turística no está incluida: unos 6 € por noche, unos 24 € en total. Tampoco incluye el viaje de ida y vuelta Ponferrada–Madrid.</span></div>
+</div></header>
+
+<main><div class="wrap" id="main"></div>
+<div class="wrap"><footer>Los precios son por persona y orientativos. Pueden cambiar al reservar.</footer></div></main>
+
+<script>
+var CATS = [
+ {t:"Paseos y visitas", lead:"Para conocer la ciudad a pie y verla desde lo alto.", items:[
+  {n:"Free tour «Misterios y Leyendas de Florencia»", chips:["19:15","Sin pago adelantado"], tag:"free", tl:"Sin pago adelantado", p:"10 €", pn:"aprox., propina", u:"https://www.civitatis.com/es/florencia/free-tour-misterios-leyendas/"},
+  {n:"Free tour por Florencia", chips:["10:00","10:30","11:00","15:30","16:00"], tag:"free", tl:"Sin pago adelantado", p:"10 €", pn:"aprox., propina", u:"https://www.civitatis.com/es/florencia/free-tour-florencia/"},
+  {n:"Cúpula de Brunelleschi y Duomo", chips:["Vistas panorámicas"], tag:"paid", tl:"Reserva previa", p:"37 €", u:"https://www.getyourguide.com/es-es/florencia-l32/florencia-entrada-a-la-cupula-de-brunelleschi-con-vistas-panoramicas-t602373/?languages=es&ranking_uuid=23fdf5cc-d953-4dd9-9aee-72e6aa4cd88c&q=Florencia&date_from=2027-02-05&date_to=2027-02-05"}
+ ]},
+ {t:"Excursiones de día completo", lead:"Para salir de Florencia y conocer más Toscana.", items:[
+  {n:"Pisa, San Gimignano y Siena", chips:["Día completo","Sin almuerzo"], tag:"paid", tl:"Reserva previa", p:"65 €", u:"https://www.civitatis.com/es/florencia/tour-pisa-san-gimignano-siena/"},
+  {n:"Cinque Terre", chips:["Día completo","Con acompañante y tren"], tag:"paid", tl:"Reserva previa", p:"115 €", u:"https://www.civitatis.com/es/florencia/excursion-cinque-terre/"}
+ ]},
+ {t:"Sabores de la Toscana", lead:"Vino y pasta, que para eso estamos en Italia.", items:[
+  {n:"Tour enoturístico por el Chianti", chips:["5 horas","14:30","Dos bodegas con cata"], tag:"paid", tl:"Reserva previa", p:"55 €", u:"https://www.civitatis.com/es/florencia/tour-bodegas-chianti/"},
+  {n:"Clase de pasta casera y postre con almuerzo", chips:["3 horas","En español","Vino ilimitado"], tag:"paid", tl:"Reserva previa", p:"70 €", u:"https://www.getyourguide.com/es-es/florencia-l32/clase-de-cocina-de-pasta-casera-y-postre-con-almuerzo-t10537/?languages=es&ranking_uuid=23fdf5cc-d953-4dd9-9aee-72e6aa4cd88c&q=Florencia&date_from=2027-02-05&date_to=2027-02-05"}
+ ]},
+ {t:"Ópera", lead:"Dos formas de pasar una noche de música.", items:[
+  {n:"Concierto inmersivo de ópera italiana", chips:["Teatro Nazionale"], tag:"paid", tl:"Reserva previa", p:"desde 62 €", u:"https://www.getyourguide.com/es-es/florencia-l32/concierto-inmersivo-de-opera-italiana-en-el-teatro-nazionale-firenze-t1372150/?languages=es&ranking_uuid=035b5e1d-ca8d-48dc-90c1-b616c7343d97&q=Florencia&date_from=2027-02-05&date_to=2027-02-05"},
+  {n:"Concierto de ópera en la iglesia de Santa Monaca", chips:["Ópera en directo"], tag:"paid", tl:"Reserva previa", p:"35 €", u:"https://www.civitatis.com/es/florencia/opera-iglesia-santa-monaca/?d=1801954800000&t=0&fromDate=2027-02-07&toDate=2027-02-07"}
+ ]}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var h="";
+CATS.forEach(function(c){
+  h+='<section class="cat"><h2>'+esc(c.t)+'</h2><p class="lead">'+esc(c.lead)+'</p><div class="grid">';
+  c.items.forEach(function(i){
+    var chips=i.chips.filter(function(x){return x!==i.tl}).map(function(x){return '<span>'+esc(x)+'</span>'}).join("");
+    h+='<article class="card"><span class="tag '+i.tag+'">'+esc(i.tl)+'</span><h3>'+esc(i.n)+'</h3>'+
+      (chips?'<div class="chips">'+chips+'</div>':'')+
+      '<div class="foot"><div class="price">'+esc(i.p)+(i.pn?'<small>'+esc(i.pn)+'</small>':'')+'</div>'+
+      '<a class="go" href="'+esc(i.u)+'" target="_blank" rel="noopener">Ver actividad</a></div></article>';
+  });
+  h+='</div></section>';
+});
+document.getElementById("main").innerHTML=h;
+</script>
+</body>
+</html>
